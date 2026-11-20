@@ -1,0 +1,36 @@
+package users_transport_http
+
+import (
+	"context"
+	"net/http"
+
+	"github.com/Protonko/todo-go/internal/core/domain"
+	core_http_server "github.com/Protonko/todo-go/internal/core/transport/http/server"
+)
+
+type UsersHttpHandler struct {
+	userService UsersService
+}
+
+type UsersService interface {
+	CreateUser(
+		ctx context.Context,
+		user domain.User,
+	) (domain.User, error)
+}
+
+func NewUsersHttpHandler(userService UsersService) *UsersHttpHandler {
+	return &UsersHttpHandler{
+		userService: userService,
+	}
+}
+
+func (h *UsersHttpHandler) Routes() []core_http_server.Route {
+	return []core_http_server.Route{
+		{
+			Method:  http.MethodPost,
+			Path:    "/users",
+			Handler: h.CreateUser,
+		},
+	}
+}

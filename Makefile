@@ -12,7 +12,7 @@ env-down:
 env-cleanup:
 	@read -p "Clear all env files? [y/N]: " answer; \
 	if [ "$$answer" = "y" ]; then \
-	  docker compose down db && \
+	  docker compose down db port-forwarder && \
 	  rm -rf out/pgdata && \
 	  echo "Env files are cleared"; \
   	else \
@@ -51,3 +51,9 @@ migrate-action:
 		-path /migrations \
 		-database postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}?sslmode=disable \
 		"$(action)"
+
+run:
+	@export LOGGER_FOLDER=${PROJECT_ROOT}/out/logs && \
+	export POSTGRES_HOST=localhost && \
+	go mod tidy && \
+	go run cmd/todoapp/main.go

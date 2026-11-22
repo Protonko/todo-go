@@ -14,11 +14,7 @@ type CreateUserRequest struct {
 	PhoneNumber *string `json:"phoneNumber" validate:"omitempty,min=10,max=15,startswith=+"`
 }
 
-type CreateUserResponse struct {
-	ID          int     `json:"id"`
-	FullName    string  `json:"fullName"`
-	PhoneNumber *string `json:"phoneNumber"`
-}
+type CreateUserResponse UserDtoResponse
 
 func (h *UsersHttpHandler) CreateUser(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
@@ -41,18 +37,10 @@ func (h *UsersHttpHandler) CreateUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	response := dtoFromDomain(userDomain)
+	response := CreateUserResponse(userDtoFromDomain(userDomain))
 	responseHandler.JSONResponse(response, http.StatusCreated)
 }
 
 func domainFromDto(dto CreateUserRequest) domain.User {
 	return domain.NewUserUninitialized(dto.FullName, dto.PhoneNumber)
-}
-
-func dtoFromDomain(user domain.User) CreateUserResponse {
-	return CreateUserResponse{
-		ID:          user.ID,
-		FullName:    user.FullName,
-		PhoneNumber: user.PhoneNumber,
-	}
 }

@@ -4,8 +4,8 @@ import (
 	"net/http"
 
 	core_logger "github.com/Protonko/todo-go/internal/core/logger"
+	core_http_request "github.com/Protonko/todo-go/internal/core/transport/http/request"
 	core_http_response "github.com/Protonko/todo-go/internal/core/transport/http/response"
-	core_http_utils "github.com/Protonko/todo-go/internal/core/transport/http/utils"
 )
 
 func (h *UsersHttpHandler) DeleteUser(w http.ResponseWriter, r *http.Request) {
@@ -15,7 +15,7 @@ func (h *UsersHttpHandler) DeleteUser(w http.ResponseWriter, r *http.Request) {
 
 	log.Debug("Invoke DeleteUser handler")
 
-	userId, err := core_http_utils.GetIntPathValue(r, "id")
+	userId, err := core_http_request.GetIntPathValue(r, "id")
 	if err != nil {
 		responseHandler.ErrorResponse(err, "failed to get user id path value")
 		return

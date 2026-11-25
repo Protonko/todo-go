@@ -23,9 +23,9 @@ func (w *ResponseWriter) WriteHeader(code int) {
 	w.statusCode = code
 }
 
-func (w *ResponseWriter) GetStatusCodeOrPanic() int {
+func (w *ResponseWriter) GetStatusCode() int {
 	if w.statusCode == StatusCodeUninitialized {
-		panic("Status code not initialized")
+		return http.StatusOK
 	}
 	return w.statusCode
 }

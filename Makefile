@@ -13,7 +13,7 @@ env-cleanup:
 	@read -p "Clear all env files? [y/N]: " answer; \
 	if [ "$$answer" = "y" ]; then \
 	  docker compose down db port-forwarder && \
-	  rm -rf out/pgdata && \
+	  rm -rf ${PROJECT_ROOT}/out/pgdata && \
 	  echo "Env files are cleared"; \
   	else \
   	  echo "Operation is canceled"; \
@@ -56,4 +56,4 @@ run:
 	@export LOGGER_FOLDER=${PROJECT_ROOT}/out/logs && \
 	export POSTGRES_HOST=localhost && \
 	go mod tidy && \
-	go run cmd/todoapp/main.go
+	go run ${PROJECT_ROOT}/cmd/todoapp/main.go

@@ -5,8 +5,8 @@ import (
 	"net/http"
 
 	core_logger "github.com/Protonko/todo-go/internal/core/logger"
+	core_http_request "github.com/Protonko/todo-go/internal/core/transport/http/request"
 	core_http_response "github.com/Protonko/todo-go/internal/core/transport/http/response"
-	core_http_utils "github.com/Protonko/todo-go/internal/core/transport/http/utils"
 )
 
 type GetUsersResponse []UserDtoResponse
@@ -32,12 +32,15 @@ func (h *UsersHttpHandler) GetUsers(w http.ResponseWriter, r *http.Request) {
 }
 
 func getLimitOffsetQueryParams(r *http.Request) (*int, *int, error) {
-	limit, err := core_http_utils.GetIntQueryParam(r, "limit")
+	const (
+		limitQueryParam, offsetQueryParam = "limit", "offset"
+	)
+	limit, err := core_http_request.GetIntQueryParam(r, limitQueryParam)
 	if err != nil {
 		return nil, nil, fmt.Errorf("get 'limit' parameter: %w", err)
 	}
 
-	offset, err := core_http_utils.GetIntQueryParam(r, "offset")
+	offset, err := core_http_request.GetIntQueryParam(r, offsetQueryParam)
 	if err != nil {
 		return nil, nil, fmt.Errorf("get 'offset' parameter: %w", err)
 	}

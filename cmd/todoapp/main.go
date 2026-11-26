@@ -6,18 +6,27 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
 	core_logger "github.com/Protonko/todo-go/internal/core/logger"
 	"github.com/Protonko/todo-go/internal/core/repository/postgres/pool/pgx"
 	core_http_middleware "github.com/Protonko/todo-go/internal/core/transport/http/middleware"
 	core_http_server "github.com/Protonko/todo-go/internal/core/transport/http/server"
+	tasks_postgres_repository "github.com/Protonko/todo-go/internal/features/tasks/repository/postgres"
+	tasks_service "github.com/Protonko/todo-go/internal/features/tasks/service"
+	tasks_transport_http "github.com/Protonko/todo-go/internal/features/tasks/transport/http"
 	users_postgres_repository "github.com/Protonko/todo-go/internal/features/users/repository/postgres"
 	users_service "github.com/Protonko/todo-go/internal/features/users/service"
 	users_transport_http "github.com/Protonko/todo-go/internal/features/users/transport/http"
 	"go.uber.org/zap"
 )
 
+var (
+	timezone = time.UTC
+)
+
 func main() {
+	time.Local = timezone
 	ctx, cancel := signal.NotifyContext(
 		context.Background(),
 		syscall.SIGINT,
@@ -33,6 +42,8 @@ func main() {
 	}
 	defer logger.Close()
 
+	logger.Debug("application time zone", zap.Any("zone", timezone))
+
 	logger.Debug("initializing pg connection pool")
 	pool, err := core_pgx_pool.NewPool(
 		ctx,
@@ -47,8 +58,12 @@ func main() {
 	logger.Debug("initializing feature", zap.String("feature", "users"))
 	usersRepository := users_postgres_repository.NewUsersRepository(pool)
 	usersService := users_service.NewUsersService(usersRepository)
-
 	usersTransportHTTP := users_transport_http.NewUsersHttpHandler(usersService)
+
+	logger.Debug("initializing feature", zap.String("feature", "tasks"))
+	tasksRepository := tasks_postgres_repository.NewTasksRepository(pool)
+	tasksService := tasks_service.NewTasksService(tasksRepository)
+	tasksTransportHTTP := tasks_transport_http.NewTasksHTTPHandler(tasksService)
 
 	logger.Debug("initializing http server")
 	httpServer := core_http_server.NewHTTPServer(
@@ -62,6 +77,7 @@ func main() {
 
 	apiVersionRouter := core_http_server.NewApiVersionRouter(core_http_server.ApiVersion1)
 	apiVersionRouter.RegisterRoutes(usersTransportHTTP.Routes()...)
+	apiVersionRouter.RegisterRoutes(tasksTransportHTTP.Routes()...)
 
 	httpServer.RegisterRouters(apiVersionRouter)
 

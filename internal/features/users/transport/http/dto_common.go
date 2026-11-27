@@ -2,6 +2,7 @@ package users_transport_http
 
 import "github.com/Protonko/todo-go/internal/core/domain"
 
+// TODO Dto -> DTO
 type UserDtoResponse struct {
 	ID          int     `json:"id"`
 	FullName    string  `json:"fullName"`

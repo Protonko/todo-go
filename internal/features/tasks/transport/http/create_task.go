@@ -2,7 +2,6 @@ package tasks_transport_http
 
 import (
 	"net/http"
-	"time"
 
 	"github.com/Protonko/todo-go/internal/core/domain"
 	core_logger "github.com/Protonko/todo-go/internal/core/logger"
@@ -16,16 +15,7 @@ type CreateTaskRequest struct {
 	AuthorUserID int     `json:"authorUserId" validate:"required"`
 }
 
-type CreateTaskResponse struct {
-	ID           int        `json:"id"`
-	Version      int        `json:"version"`
-	Title        string     `json:"title"`
-	Description  *string    `json:"description"`
-	Completed    bool       `json:"completed"`
-	CreatedAt    time.Time  `json:"createdAt"`
-	CompletedAt  *time.Time `json:"completedAt"`
-	AuthorUserID int        `json:"authorUserID"`
-}
+type CreateTaskResponse TaskDTOResponse
 
 func (h *TasksHTTPHandler) CreateTask(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
@@ -50,20 +40,7 @@ func (h *TasksHTTPHandler) CreateTask(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	response := taskDTOFromDomain(taskDomain)
+	response := CreateTaskResponse(taskDTOFromDomain(taskDomain))
 
 	responseHandler.JSONResponse(response, http.StatusCreated)
-}
-
-func taskDTOFromDomain(task domain.Task) CreateTaskResponse {
-	return CreateTaskResponse{
-		ID:           task.ID,
-		Version:      task.Version,
-		Title:        task.Title,
-		Description:  task.Description,
-		Completed:    task.Completed,
-		CreatedAt:    task.CreatedAt,
-		CompletedAt:  task.CompletedAt,
-		AuthorUserID: task.AuthorUserID,
-	}
 }

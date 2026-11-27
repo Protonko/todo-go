@@ -9,6 +9,7 @@ import (
 
 type TasksRepository interface {
 	CreateTask(ctx context.Context, task domain.Task) (domain.Task, error)
+	GetTasks(ctx context.Context, userID *int, offset *int, limit *int) ([]domain.Task, error)
 }
 
 type TasksRepositoryImpl struct {

@@ -10,7 +10,7 @@ import (
 
 func (s *TasksServiceImpl) GetTasks(
 	ctx context.Context,
-	userID *int,
+	taskID *int,
 	limit *int,
 	offset *int,
 ) ([]domain.Task, error) {
@@ -23,7 +23,7 @@ func (s *TasksServiceImpl) GetTasks(
 		return nil, fmt.Errorf("limit must be greater than or equal to 0: %w", core_errors.ErrInvalidArgument)
 	}
 
-	tasks, err := s.tasksRepository.GetTasks(ctx, userID, limit, offset)
+	tasks, err := s.tasksRepository.GetTasks(ctx, taskID, limit, offset)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get tasks: %w", err)
 	}

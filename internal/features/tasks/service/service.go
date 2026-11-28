@@ -9,7 +9,8 @@ import (
 
 type TasksService interface {
 	CreateTask(ctx context.Context, task domain.Task) (domain.Task, error)
-	GetTasks(ctx context.Context, userID *int, limit *int, offset *int) ([]domain.Task, error)
+	GetTasks(ctx context.Context, id *int, limit *int, offset *int) ([]domain.Task, error)
+	GetTask(ctx context.Context, id int) (domain.Task, error)
 }
 
 type TasksServiceImpl struct {

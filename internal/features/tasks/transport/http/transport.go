@@ -34,5 +34,10 @@ func (h *TasksHTTPHandler) Routes() []core_http_server.Route {
 			Path:    "/tasks/{id}",
 			Handler: h.GetTask,
 		},
+		{
+			Method:  http.MethodDelete,
+			Path:    "/tasks/{id}",
+			Handler: h.DeleteTask,
+		},
 	}
 }

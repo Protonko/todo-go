@@ -52,6 +52,15 @@ migrate-action:
 		-database postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}?sslmode=disable \
 		"$(action)"
 
+logs-cleanup:
+	@read -p "Clear all log files? [y/N]: " answer; \
+	if [ "$$answer" = "y" ]; then \
+	  rm -rf ${PROJECT_ROOT}/out/logs && \
+	  echo "Log files are cleared"; \
+	else \
+	  echo "Operation is canceled"; \
+	fi
+
 run:
 	@export LOGGER_FOLDER=${PROJECT_ROOT}/out/logs && \
 	export POSTGRES_HOST=localhost && \

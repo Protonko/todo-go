@@ -8,6 +8,7 @@ import (
 	"syscall"
 	"time"
 
+	core_config "github.com/Protonko/todo-go/internal/core/config"
 	core_logger "github.com/Protonko/todo-go/internal/core/logger"
 	"github.com/Protonko/todo-go/internal/core/repository/postgres/pool/pgx"
 	core_http_middleware "github.com/Protonko/todo-go/internal/core/transport/http/middleware"
@@ -21,12 +22,10 @@ import (
 	"go.uber.org/zap"
 )
 
-var (
-	timezone = time.UTC
-)
-
 func main() {
-	time.Local = timezone
+	cfg := core_config.NewConfigMust()
+	time.Local = cfg.Timezone
+
 	ctx, cancel := signal.NotifyContext(
 		context.Background(),
 		syscall.SIGINT,
@@ -42,7 +41,7 @@ func main() {
 	}
 	defer logger.Close()
 
-	logger.Debug("application time zone", zap.Any("zone", timezone))
+	logger.Debug("application time zone", zap.Any("zone", time.Local))
 
 	logger.Debug("initializing pg connection pool")
 	pool, err := core_pgx_pool.NewPool(

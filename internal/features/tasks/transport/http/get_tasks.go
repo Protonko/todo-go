@@ -16,6 +16,7 @@ func (h *TasksHTTPHandler) GetTasks(w http.ResponseWriter, r *http.Request) {
 	log := core_logger.FromContext(ctx)
 	responseHandler := core_http_response.NewHTTPResponseHandler(log, w)
 
+	// TODO: USER ID
 	taskID, limit, offset, err := getQueryParams(r)
 	if err != nil {
 		responseHandler.ErrorResponse(err, "failed to get 'limit'/'offset/'taskId' query param")

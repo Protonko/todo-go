@@ -13,14 +13,14 @@ func (h *TasksHTTPHandler) DeleteTask(w http.ResponseWriter, r *http.Request) {
 	log := core_logger.FromContext(ctx)
 	responseHandler := core_http_response.NewHTTPResponseHandler(log, w)
 
-	taskId, err := core_http_request.GetIntPathValue(r, "id")
+	taskID, err := core_http_request.GetIntPathValue(r, "id")
 
 	if err != nil {
 		responseHandler.ErrorResponse(err, "failed to get task id path value")
 		return
 	}
 
-	if err := h.tasksService.DeleteTask(ctx, taskId); err != nil {
+	if err := h.tasksService.DeleteTask(ctx, taskID); err != nil {
 		responseHandler.ErrorResponse(err, "failed to delete task")
 		return
 	}

@@ -16,14 +16,13 @@ func (h *TasksHTTPHandler) GetTasks(w http.ResponseWriter, r *http.Request) {
 	log := core_logger.FromContext(ctx)
 	responseHandler := core_http_response.NewHTTPResponseHandler(log, w)
 
-	// TODO: USER ID
-	taskID, limit, offset, err := getQueryParams(r)
+	userID, limit, offset, err := getQueryParams(r)
 	if err != nil {
-		responseHandler.ErrorResponse(err, "failed to get 'limit'/'offset/'taskId' query param")
+		responseHandler.ErrorResponse(err, "failed to get 'limit'/'offset/'userID' query param")
 		return
 	}
 
-	taskDomains, err := h.tasksService.GetTasks(ctx, taskID, limit, offset)
+	taskDomains, err := h.tasksService.GetTasks(ctx, userID, limit, offset)
 	if err != nil {
 		responseHandler.ErrorResponse(err, "failed to get tasks")
 		return
@@ -36,23 +35,23 @@ func (h *TasksHTTPHandler) GetTasks(w http.ResponseWriter, r *http.Request) {
 
 func getQueryParams(r *http.Request) (*int, *int, *int, error) {
 	const (
-		limitQueryParam, offsetQueryParam, taskIDQueryParam = "limit", "offset", "taskId"
+		limitQueryParam, offsetQueryParam, userIDQueryParam = "limit", "offset", "userID"
 	)
 
-	taskID, err := core_http_request.GetIntQueryParam(r, taskIDQueryParam)
+	userID, err := core_http_request.GetIntQueryParam(r, userIDQueryParam)
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("get 'taskID' parameter: %w", err)
+		return nil, nil, nil, fmt.Errorf("get `userID` parameter: %w", err)
 	}
 
 	limit, err := core_http_request.GetIntQueryParam(r, limitQueryParam)
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("get 'limit' parameter: %w", err)
+		return nil, nil, nil, fmt.Errorf("get `limit` parameter: %w", err)
 	}
 
 	offset, err := core_http_request.GetIntQueryParam(r, offsetQueryParam)
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("get 'offset' parameter: %w", err)
+		return nil, nil, nil, fmt.Errorf("get `offset` parameter: %w", err)
 	}
 
-	return taskID, limit, offset, nil
+	return userID, limit, offset, nil
 }

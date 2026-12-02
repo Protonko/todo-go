@@ -52,7 +52,7 @@ func (h *TasksHTTPHandler) PatchTask(w http.ResponseWriter, r *http.Request) {
 	log := core_logger.FromContext(ctx)
 	responseHandler := core_http_response.NewHTTPResponseHandler(log, w)
 
-	taskId, err := core_http_request.GetIntPathValue(r, "id")
+	taskID, err := core_http_request.GetIntPathValue(r, "id")
 	if err != nil {
 		responseHandler.ErrorResponse(err, "failed to get task id path value")
 		return
@@ -66,7 +66,7 @@ func (h *TasksHTTPHandler) PatchTask(w http.ResponseWriter, r *http.Request) {
 
 	taskPatch := taskPatchFromRequest(req)
 
-	taskDomain, err := h.tasksService.PatchTask(ctx, taskId, taskPatch)
+	taskDomain, err := h.tasksService.PatchTask(ctx, taskID, taskPatch)
 	if err != nil {
 		responseHandler.ErrorResponse(err, "failed to patch task")
 		return

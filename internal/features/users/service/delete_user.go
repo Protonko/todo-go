@@ -5,7 +5,7 @@ import (
 	"fmt"
 )
 
-func (s *UsersService) DeleteUser(
+func (s *UsersServiceImpl) DeleteUser(
 	ctx context.Context,
 	id int,
 ) error {

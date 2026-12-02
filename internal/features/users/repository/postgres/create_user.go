@@ -7,7 +7,7 @@ import (
 	"github.com/Protonko/todo-go/internal/core/domain"
 )
 
-func (r *UsersRepository) CreateUser(
+func (r *UsersRepositoryImpl) CreateUser(
 	ctx context.Context,
 	user domain.User,
 ) (domain.User, error) {

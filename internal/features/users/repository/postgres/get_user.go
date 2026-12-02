@@ -10,7 +10,7 @@ import (
 	core_postgres_pool "github.com/Protonko/todo-go/internal/core/repository/postgres/pool"
 )
 
-func (r *UsersRepository) GetUser(
+func (r *UsersRepositoryImpl) GetUser(
 	ctx context.Context,
 	id int,
 ) (domain.User, error) {

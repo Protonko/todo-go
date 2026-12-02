@@ -1,48 +1,17 @@
 package users_transport_http
 
 import (
-	"context"
 	"net/http"
 
-	"github.com/Protonko/todo-go/internal/core/domain"
 	core_http_server "github.com/Protonko/todo-go/internal/core/transport/http/server"
+	users_service "github.com/Protonko/todo-go/internal/features/users/service"
 )
 
 type UsersHttpHandler struct {
-	userService UsersService
+	userService users_service.UsersService
 }
 
-// UsersService TODO: Move to service.go
-type UsersService interface {
-	CreateUser(
-		ctx context.Context,
-		user domain.User,
-	) (domain.User, error)
-
-	GetUsers(
-		ctx context.Context,
-		limit *int,
-		offset *int,
-	) ([]domain.User, error)
-
-	GetUser(
-		ctx context.Context,
-		id int,
-	) (domain.User, error)
-
-	DeleteUser(
-		ctx context.Context,
-		id int,
-	) error
-
-	PatchUser(
-		ctx context.Context,
-		id int,
-		patch domain.UserPatch,
-	) (domain.User, error)
-}
-
-func NewUsersHttpHandler(userService UsersService) *UsersHttpHandler {
+func NewUsersHttpHandler(userService users_service.UsersService) *UsersHttpHandler {
 	return &UsersHttpHandler{
 		userService: userService,
 	}

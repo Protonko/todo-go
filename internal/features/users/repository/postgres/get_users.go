@@ -7,7 +7,7 @@ import (
 	"github.com/Protonko/todo-go/internal/core/domain"
 )
 
-func (r *UsersRepository) GetUsers(
+func (r *UsersRepositoryImpl) GetUsers(
 	ctx context.Context,
 	limit *int,
 	offset *int,

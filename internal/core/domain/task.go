@@ -82,7 +82,6 @@ func (t *Task) Validate() error {
 		if t.CompletedAt == nil {
 			return fmt.Errorf(
 				"`CompletedAt` can't be nil if `Completed`==`true`: %w",
-				// TODO: Remove 400?
 				core_errors.ErrInvalidArgument,
 			)
 		}
@@ -90,7 +89,6 @@ func (t *Task) Validate() error {
 		if !t.CompletedAt.Before(t.CreatedAt) {
 			return fmt.Errorf(
 				"`CompletedAt` can't be before `CreatedAt`: %w",
-				// TODO: Remove 400?
 				core_errors.ErrInvalidArgument,
 			)
 		}
@@ -98,7 +96,6 @@ func (t *Task) Validate() error {
 		if t.CompletedAt != nil {
 			return fmt.Errorf(
 				"`CompletedAt` must be nil if `Completed`==`false`: %w",
-				// TODO: Remove 400?
 				core_errors.ErrInvalidArgument,
 			)
 		}

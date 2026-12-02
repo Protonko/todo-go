@@ -24,7 +24,7 @@ func (h *StatisticsHTTPHandler) GetStatistics(w http.ResponseWriter, r *http.Req
 	responseHandler := core_http_response.NewHTTPResponseHandler(logger, w)
 	userID, from, to, err := getQueryParams(r)
 	if err != nil {
-		responseHandler.ErrorResponse(err, "failed to get userId/from/to query params")
+		responseHandler.ErrorResponse(err, "failed to get userID/from/to query params")
 		return
 	}
 
@@ -41,12 +41,12 @@ func (h *StatisticsHTTPHandler) GetStatistics(w http.ResponseWriter, r *http.Req
 
 func getQueryParams(r *http.Request) (*int, *time.Time, *time.Time, error) {
 	const (
-		userIDQueryParam, fromQueryParam, toQueryParam = "userId", "from", "to"
+		userIDQueryParam, fromQueryParam, toQueryParam = "userID", "from", "to"
 	)
 
 	userID, err := core_http_request.GetIntQueryParam(r, userIDQueryParam)
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("get `userId`: %w", err)
+		return nil, nil, nil, fmt.Errorf("get `userID`: %w", err)
 	}
 
 	from, err := core_http_request.GetDateQueryParam(r, fromQueryParam)

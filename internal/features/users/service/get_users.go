@@ -8,7 +8,7 @@ import (
 	core_errors "github.com/Protonko/todo-go/internal/core/errors"
 )
 
-func (s *UsersService) GetUsers(
+func (s *UsersServiceImpl) GetUsers(
 	ctx context.Context,
 	limit *int,
 	offset *int,
@@ -25,6 +25,6 @@ func (s *UsersService) GetUsers(
 	if err != nil {
 		return nil, fmt.Errorf("failed to get users: %w", err)
 	}
-	
+
 	return users, nil
 }

@@ -15,13 +15,13 @@ func (h *UsersHttpHandler) DeleteUser(w http.ResponseWriter, r *http.Request) {
 
 	log.Debug("Invoke DeleteUser handler")
 
-	userId, err := core_http_request.GetIntPathValue(r, "id")
+	userID, err := core_http_request.GetIntPathValue(r, "id")
 	if err != nil {
 		responseHandler.ErrorResponse(err, "failed to get user id path value")
 		return
 	}
 
-	if err := h.userService.DeleteUser(ctx, userId); err != nil {
+	if err := h.userService.DeleteUser(ctx, userID); err != nil {
 		responseHandler.ErrorResponse(err, "failed to delete user")
 		return
 	}

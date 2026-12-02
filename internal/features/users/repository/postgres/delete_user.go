@@ -7,7 +7,7 @@ import (
 	core_errors "github.com/Protonko/todo-go/internal/core/errors"
 )
 
-func (r *UsersRepository) DeleteUser(
+func (r *UsersRepositoryImpl) DeleteUser(
 	ctx context.Context,
 	id int,
 ) error {

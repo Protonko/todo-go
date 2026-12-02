@@ -9,7 +9,7 @@ import (
 	core_http_response "github.com/Protonko/todo-go/internal/core/transport/http/response"
 )
 
-type GetUsersResponse []UserDtoResponse
+type GetUsersResponse []UserDTOResponse
 
 func (h *UsersHttpHandler) GetUsers(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
@@ -27,7 +27,7 @@ func (h *UsersHttpHandler) GetUsers(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	response := GetUsersResponse(userDtoFromDomains(userDomains))
+	response := GetUsersResponse(userDTOFromDomains(userDomains))
 	responseHandler.JSONResponse(response, http.StatusOK)
 }
 
@@ -37,12 +37,12 @@ func getLimitOffsetQueryParams(r *http.Request) (*int, *int, error) {
 	)
 	limit, err := core_http_request.GetIntQueryParam(r, limitQueryParam)
 	if err != nil {
-		return nil, nil, fmt.Errorf("get 'limit' parameter: %w", err)
+		return nil, nil, fmt.Errorf("get `limit` parameter: %w", err)
 	}
 
 	offset, err := core_http_request.GetIntQueryParam(r, offsetQueryParam)
 	if err != nil {
-		return nil, nil, fmt.Errorf("get 'offset' parameter: %w", err)
+		return nil, nil, fmt.Errorf("get `offset` parameter: %w", err)
 	}
 
 	return limit, offset, nil

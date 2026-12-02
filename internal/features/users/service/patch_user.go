@@ -7,7 +7,7 @@ import (
 	"github.com/Protonko/todo-go/internal/core/domain"
 )
 
-func (s *UsersService) PatchUser(
+func (s *UsersServiceImpl) PatchUser(
 	ctx context.Context,
 	id int,
 	patch domain.UserPatch,

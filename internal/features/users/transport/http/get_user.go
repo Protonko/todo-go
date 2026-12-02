@@ -8,25 +8,25 @@ import (
 	core_http_response "github.com/Protonko/todo-go/internal/core/transport/http/response"
 )
 
-type GetUserResponse UserDtoResponse
+type GetUserResponse UserDTOResponse
 
 func (h *UsersHttpHandler) GetUser(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	log := core_logger.FromContext(ctx)
 	responseHandler := core_http_response.NewHTTPResponseHandler(log, w)
 
-	userId, err := core_http_request.GetIntPathValue(r, "id")
+	userID, err := core_http_request.GetIntPathValue(r, "id")
 	if err != nil {
 		responseHandler.ErrorResponse(err, "failed to get user id path value")
 		return
 	}
 
-	user, err := h.userService.GetUser(ctx, userId)
+	user, err := h.userService.GetUser(ctx, userID)
 	if err != nil {
 		responseHandler.ErrorResponse(err, "failed to get user")
 		return
 	}
 
-	response := GetUserResponse(userDtoFromDomain(user))
+	response := GetUserResponse(userDTOFromDomain(user))
 	responseHandler.JSONResponse(response, http.StatusOK)
 }

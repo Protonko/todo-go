@@ -12,7 +12,6 @@ type StatisticsService interface {
 	GetStatistics(ctx context.Context, userID *int, from *time.Time, to *time.Time) (domain.Statistics, error)
 }
 
-// TODO: Make private?
 type StatisticsServiceImpl struct {
 	statisticsRepository statistics_postgres_repository.StatisticsRepository
 }

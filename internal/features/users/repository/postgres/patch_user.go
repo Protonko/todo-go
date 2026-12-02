@@ -10,7 +10,7 @@ import (
 	core_postgres_pool "github.com/Protonko/todo-go/internal/core/repository/postgres/pool"
 )
 
-func (r *UsersRepository) PatchUser(
+func (r *UsersRepositoryImpl) PatchUser(
 	ctx context.Context,
 	id int,
 	user domain.User,

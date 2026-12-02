@@ -45,14 +45,14 @@ func (r *PatchUserRequest) Validate() error {
 	return nil
 }
 
-type PatchUserResponse UserDtoResponse
+type PatchUserResponse UserDTOResponse
 
 func (h *UsersHttpHandler) PatchUser(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	log := core_logger.FromContext(ctx)
 	responseHandler := core_http_response.NewHTTPResponseHandler(log, w)
 
-	userId, err := core_http_request.GetIntPathValue(r, "id")
+	userID, err := core_http_request.GetIntPathValue(r, "id")
 	if err != nil {
 		responseHandler.ErrorResponse(err, "failed to get user id path value")
 		return
@@ -66,13 +66,13 @@ func (h *UsersHttpHandler) PatchUser(w http.ResponseWriter, r *http.Request) {
 
 	userPatch := userPatchFromRequest(req)
 
-	userDomain, err := h.userService.PatchUser(ctx, userId, userPatch)
+	userDomain, err := h.userService.PatchUser(ctx, userID, userPatch)
 	if err != nil {
 		responseHandler.ErrorResponse(err, "failed to patch user")
 		return
 	}
 
-	response := PatchUserResponse(userDtoFromDomain(userDomain))
+	response := PatchUserResponse(userDTOFromDomain(userDomain))
 
 	responseHandler.JSONResponse(response, http.StatusOK)
 }

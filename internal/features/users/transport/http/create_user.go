@@ -10,12 +10,23 @@ import (
 )
 
 type CreateUserRequest struct {
-	FullName    string  `json:"fullName" validate:"required,min=3,max=100"`
-	PhoneNumber *string `json:"phoneNumber" validate:"omitempty,min=10,max=15,startswith=+"`
+	FullName    string  `json:"fullName" validate:"required,min=3,max=100" example:"John Doe"`
+	PhoneNumber *string `json:"phoneNumber" validate:"omitempty,min=10,max=15,startswith=+" example:"+79991112233"`
 }
 
 type CreateUserResponse UserDTOResponse
 
+// CreateUser godoc
+// @Summary Create user
+// @Description Create user
+// @Tags users
+// @Accept json
+// @Produce json
+// @Param request body CreateUserRequest true "Create user request body"
+// @Success 201 {object} CreateUserResponse "Successfully created user"
+// @Failure 400 {object} core_http_response.ErrorResponse "Bad request"
+// @Failure 500 {object} core_http_response.ErrorResponse "Internal server error"
+// @Router /users [post]
 func (h *UsersHttpHandler) CreateUser(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	log := core_logger.FromContext(ctx)

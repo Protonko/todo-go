@@ -10,8 +10,8 @@ import (
 func (r *TasksRepositoryImpl) GetTasks(
 	ctx context.Context,
 	userID *int,
-	offset *int,
 	limit *int,
+	offset *int,
 ) ([]domain.Task, error) {
 	ctx, cancel := context.WithTimeout(ctx, r.pool.OpTimeout())
 	defer cancel()
@@ -20,7 +20,7 @@ func (r *TasksRepositoryImpl) GetTasks(
 	SELECT id, version, title, description, completed, created_at, completed_at, author_user_id FROM todoapp.tasks
 	%s
 	ORDER BY id ASC
-	LIMIT $1 OFFSET $2
+	LIMIT $1 OFFSET $2;
 	`
 
 	args := []any{limit, offset}

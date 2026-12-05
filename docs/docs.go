@@ -578,28 +578,6 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Protonko_todo-go_internal_core_transport_http_types.Nullable-bool": {
-            "type": "object",
-            "properties": {
-                "set": {
-                    "type": "boolean"
-                },
-                "value": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "github_com_Protonko_todo-go_internal_core_transport_http_types.Nullable-string": {
-            "type": "object",
-            "properties": {
-                "set": {
-                    "type": "boolean"
-                },
-                "value": {
-                    "type": "string"
-                }
-            }
-        },
         "internal_features_statistics_transport_http.GetStatisticsResponse": {
             "type": "object",
             "properties": {
@@ -701,13 +679,13 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "completed": {
-                    "$ref": "#/definitions/github_com_Protonko_todo-go_internal_core_transport_http_types.Nullable-bool"
+                    "type": "boolean"
                 },
                 "description": {
-                    "$ref": "#/definitions/github_com_Protonko_todo-go_internal_core_transport_http_types.Nullable-string"
+                    "type": "string"
                 },
                 "title": {
-                    "$ref": "#/definitions/github_com_Protonko_todo-go_internal_core_transport_http_types.Nullable-string"
+                    "type": "string"
                 }
             }
         },
@@ -835,10 +813,10 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "fullName": {
-                    "$ref": "#/definitions/github_com_Protonko_todo-go_internal_core_transport_http_types.Nullable-string"
+                    "type": "string"
                 },
                 "phoneNumber": {
-                    "$ref": "#/definitions/github_com_Protonko_todo-go_internal_core_transport_http_types.Nullable-string"
+                    "type": "string"
                 }
             }
         },

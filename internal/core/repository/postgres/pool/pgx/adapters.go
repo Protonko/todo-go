@@ -17,8 +17,18 @@ type pgxRow struct {
 	pgx.Row
 }
 
+func (r pgxRow) Scan(dest ...any) error {
+    err := r.Row.Scan(dest...)
+
+    if err != nil {
+        return mapError(err)
+    }
+
+    return nil
+}
+
 func (r pgxRows) Scan(dest ...any) error {
-	err := r.Scan(dest...)
+	err := r.Rows.Scan(dest...)
 
 	if err != nil {
 		return mapError(err)

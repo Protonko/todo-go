@@ -9,20 +9,6 @@ definitions:
         example: Error message
         type: string
     type: object
-  github_com_Protonko_todo-go_internal_core_transport_http_types.Nullable-bool:
-    properties:
-      set:
-        type: boolean
-      value:
-        type: boolean
-    type: object
-  github_com_Protonko_todo-go_internal_core_transport_http_types.Nullable-string:
-    properties:
-      set:
-        type: boolean
-      value:
-        type: string
-    type: object
   internal_features_statistics_transport_http.GetStatisticsResponse:
     properties:
       taskAverageCompletionTime:
@@ -91,11 +77,11 @@ definitions:
   internal_features_tasks_transport_http.PatchTaskRequest:
     properties:
       completed:
-        $ref: '#/definitions/github_com_Protonko_todo-go_internal_core_transport_http_types.Nullable-bool'
+        type: boolean
       description:
-        $ref: '#/definitions/github_com_Protonko_todo-go_internal_core_transport_http_types.Nullable-string'
+        type: string
       title:
-        $ref: '#/definitions/github_com_Protonko_todo-go_internal_core_transport_http_types.Nullable-string'
+        type: string
     type: object
   internal_features_tasks_transport_http.PatchTaskResponse:
     properties:
@@ -183,9 +169,9 @@ definitions:
   internal_features_users_transport_http.PatchUserRequest:
     properties:
       fullName:
-        $ref: '#/definitions/github_com_Protonko_todo-go_internal_core_transport_http_types.Nullable-string'
+        type: string
       phoneNumber:
-        $ref: '#/definitions/github_com_Protonko_todo-go_internal_core_transport_http_types.Nullable-string'
+        type: string
     type: object
   internal_features_users_transport_http.PatchUserResponse:
     properties:

@@ -53,7 +53,7 @@ func (h *HTTPResponseHandler) ErrorResponse(err error, msg string) {
 	)
 
 	switch {
-	case errors.Is(core_errors.ErrNotFound, err):
+	case errors.Is(err, core_errors.ErrNotFound):
 		statusCode = http.StatusNotFound
 		logFunc = h.log.Debug
 	case errors.Is(err, core_errors.ErrConflict):

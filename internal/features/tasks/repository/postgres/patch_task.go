@@ -45,7 +45,6 @@ func (r *TasksRepositoryImpl) PatchTask(
 		task.Description,
 		task.Completed,
 		task.CompletedAt,
-		task.CompletedAt,
 		id,
 		task.Version,
 	)

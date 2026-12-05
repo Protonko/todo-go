@@ -86,7 +86,7 @@ func (t *Task) Validate() error {
 			)
 		}
 
-		if !t.CompletedAt.Before(t.CreatedAt) {
+		if t.CompletedAt.Before(t.CreatedAt) {
 			return fmt.Errorf(
 				"`CompletedAt` can't be before `CreatedAt`: %w",
 				core_errors.ErrInvalidArgument,

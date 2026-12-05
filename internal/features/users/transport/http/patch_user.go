@@ -13,8 +13,8 @@ import (
 )
 
 type PatchUserRequest struct {
-	FullName    core_http_types.Nullable[string] `json:"fullName"`
-	PhoneNumber core_http_types.Nullable[string] `json:"phoneNumber"`
+	FullName    core_http_types.Nullable[string] `json:"fullName" swaggertype:"string"`
+	PhoneNumber core_http_types.Nullable[string] `json:"phoneNumber" swaggertype:"string"`
 }
 
 func (r *PatchUserRequest) Validate() error {
